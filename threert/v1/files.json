@@ -3,7 +3,7 @@
   "name": "SpellscapeRT",
   "id": "app.threert.spellscape",
   "version": "1.0.0",
-  "build": 1,
+  "build": 2,
   "input": {
     "keyboard": {
       "needs": [
@@ -36,8 +36,8 @@
   "html": "index.html",
   "modules": {
     "game.js": {
-      "sha256": "d23e4160f82d96ed71d1ff87b3e05517a10510a14d7581a7858fa0919616f6f4",
-      "length": 181264,
+      "sha256": "01140bb6620cd3f0ed4ec58b362c19626b10f731a01cd6c0fe1a842d7331aa1f",
+      "length": 183079,
       "edits": []
     }
   },
@@ -47,8 +47,8 @@
       "sha256": "1d7c870812cbf0689446816727b1405d6216c558418831af8279b2b85915abf5"
     },
     "game.js": {
-      "bytes": 181264,
-      "sha256": "d23e4160f82d96ed71d1ff87b3e05517a10510a14d7581a7858fa0919616f6f4"
+      "bytes": 183079,
+      "sha256": "01140bb6620cd3f0ed4ec58b362c19626b10f731a01cd6c0fe1a842d7331aa1f"
     },
     "index.html": {
       "bytes": 36067,
