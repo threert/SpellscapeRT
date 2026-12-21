@@ -3,6 +3,7 @@ import { existsSync } from 'node:fs'
 import { mkdir } from 'node:fs/promises'
 import { createHash } from 'node:crypto'
 import { join, resolve } from 'node:path'
+import { pathToFileURL } from 'node:url'
 import { chromium, type Page } from 'playwright'
 import { preview } from 'vite'
 import { build } from 'esbuild'
@@ -260,6 +261,30 @@ async function touch() {
   await shot(page, '13-touch-book')
   await page.close()
 }
+async function offline() {
+  const file = join(root, 'output', 'SpellscapeRT.html')
+  const page = await browser.newPage({
+    offline: true,
+    viewport: { width: 960, height: 540 },
+    locale: 'ja-JP',
+  })
+  listen(page)
+  const requests: string[] = []
+  page.on('request', (r) => {
+    if (/^https?:/.test(r.url())) requests.push(r.url())
+  })
+  await page.goto(pathToFileURL(file).href + '?test=1&play=1')
+  await page.locator('body[data-ready]').waitFor({ timeout: 60000 })
+  await page.keyboard.press('t')
+  await page.waitForFunction(() => window.g.world === 1 && window.g.clock > 0.9)
+  await page.keyboard.press('7')
+  await page.waitForFunction(() => window.g.shots.length > 0)
+  assert.equal(await page.evaluate(() => window.app.c.lang), 'ja')
+  assert.deepEqual(requests, [])
+  await shot(page, '15-offline')
+  await page.close()
+}
+
 async function packaged() {
   // The native package must also boot with the stock r187 API. Supply the
   // host globals and load exactly the bytes from files.json, without Vite.
@@ -315,6 +340,7 @@ try {
   await keyboard()
   await touch()
   await packaged()
+  if (!process.env.SPELLSCAPE_URL) await offline()
   assert.deepEqual(problems, [])
   console.log('Keyboard, pointer chords, touch, persistence and package OK')
 } finally {

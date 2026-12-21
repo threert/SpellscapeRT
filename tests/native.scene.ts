@@ -9,6 +9,23 @@ const stage3d = await stage(canvas)
 const client = app(stage3d, new URLSearchParams('play=1&touch=0'))
 input(client, stage3d, canvas)
 const g = client.g
+// Use the desktop host's input bridge as well as app-level actions so
+// event translation and button chords are exercised on both operating systems.
+declare const __native: {
+  sys: {
+    key(code: string, key: string, down: number, repeat: number, modifiers: number): void
+    pointer(
+      type: string,
+      x: number,
+      y: number,
+      button: number,
+      buttons: number,
+      dx: number,
+      dy: number,
+      modifiers: number,
+    ): void
+  }
+}
 let frame = 0
 const press = (code: string) => {
   client.action(code)
@@ -23,11 +40,25 @@ await stage3d.renderer.setAnimationLoop(() => {
   if (step === 0 && index > 0 && index < 5) press('T')
   if (step === 1) check(g.world === index, 'world ' + index)
   if (index === 0) {
-    if (step === 2) press('Y')
+    if (step === 2) {
+      __native.sys.key('KeyY', 'y', 1, 0, 0)
+      __native.sys.key('KeyY', 'y', 0, 0, 0)
+    }
     if (step === 3) check(g.enemies.length === 96, 'swarm')
     if (step === 8) g.down('2')
     if (step === 29) g.up('2')
-    if (step === 64) check(g.kills, 'seeker')
+    if (step === 64) {
+      check(g.kills, 'seeker')
+      __native.sys.key('KeyD', 'd', 1, 0, 0)
+      __native.sys.pointer('pointerdown', 720, 405, 2, 2, 0, 0, 0)
+      __native.sys.pointer('pointermove', 741, 405, -1, 2, 21, 0, 0)
+      check(g.keys.has('RMB') && g.yaw < 0, 'mouse drag')
+      __native.sys.pointer('pointerup', 741, 405, 2, 0, 0, 0, 0)
+    }
+    if (step === 72) {
+      __native.sys.key('KeyD', 'd', 0, 0, 0)
+      check(g.at.x > 0.3 && !g.keys.has('D') && !g.keys.has('RMB'), 'keyboard and mouse release')
+    }
   } else if (index === 1) {
     if (step === 1) g.down('4')
     if (step === 18) g.up('4')

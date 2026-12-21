@@ -19,9 +19,9 @@ npm run dev
 | `npm run preview` | Serve the latest build at a local HTTP address |
 | `npm run format` | Format source, build scripts and tests |
 
-The browser game uses relative paths. Serve the whole `dist` folder over HTTPS or localhost. A direct `file://` launch does not provide the required module environment. No database, API key, remote art bundle or runtime CDN is required.
+The browser game uses relative paths. Serve the whole `dist` folder over HTTPS or localhost. Opening `dist/index.html` directly can block the external ES module. For an offline build, `npm run site` also writes `output/SpellscapeRT.html`. Its embedded module and license notices are ready to open from disk. No database, API key, remote art bundle or runtime CDN is required.
 
-网页与 ThreeRT 包都能通过公开 npm 依赖构建。执行 `npm ci` 后用 `npm run dev` 开发。执行 `npm run site` 后，用 `npm run preview` 预览，或把 `dist` 目录发布到 HTTPS 静态服务器。直接双击 HTML 文件无法正确加载模块。
+网页与 ThreeRT 包都能通过公开 npm 依赖构建。执行 `npm ci` 后用 `npm run dev` 开发。执行 `npm run site` 后，用 `npm run preview` 预览，或把 `dist` 目录发布到 HTTPS 静态服务器。需要双击运行时，请使用同时生成的单文件 `output/SpellscapeRT.html`。
 
 ### Render paths
 
@@ -79,6 +79,12 @@ npm run test:native
 `capture` renders the native scene into `output/threert.png`. The desktop HUD is a separate surface and is absent from this capture. `test:native` runs 450 frames, 90 per world. [The input script](../tests/native.scene.ts) uses a fixed simulation step, checks gameplay state at each stop and records the renderer log in `output/tour.log`. Its timing output is for comparisons on the same device. It excludes the first ten frames of each world.
 
 先构建站点再运行网页测试。`npm run test:web` 会模拟键盘、鼠标、双指触控和存档恢复，同时校验下载包。原生测试中，`npm run capture` 输出无 HUD 的原生截图，`npm run test:native` 在五个世界分别运行 90 帧并检查实际游戏状态。
+
+## Record the gameplay preview
+
+After `npm run site`, run `npm run film -- --board` to check the shot list, then `npm run film` to render a 1080p, 30 fps movie. You need Chromium and an FFmpeg build with libx264. Allow about 700 MB of scratch space. `FILM_LANG=en` selects English. The default is Chinese.
+
+The [capture script](../scripts/film.ts) controls the built game, advances the simulation by one frame at a time and schedules the in-game synthesizer in an offline audio context. The high-resolution version is `output/SpellscapeRT.mp4`. Copy `output/preview.mp4` to `dist/preview.mp4` when publishing the optional 720p video. Game startup never downloads the film.
 
 ## Where to change things
 

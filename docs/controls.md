@@ -67,6 +67,8 @@ Press **J** to pin a challenge. Completing a new challenge within 90 seconds of 
 
 按 **J** 选中要追踪的挑战。完成一项新挑战后，90 秒内再完成下一项可为终章永久加时 5 秒，最多 45 秒。**L** 可重新开始本轮。可用本地存储时，已获印记与发现会保留。
 
+![The atlas shows the current step of each challenge · 图鉴中的十项挑战与终章](atlas.webp)
+
 <details>
 <summary>Finale solution · 终章提示</summary>
 

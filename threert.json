@@ -2,7 +2,7 @@
   "name": "SpellscapeRT",
   "id": "app.threert.spellscape",
   "version": "1.0.0",
-  "build": 1,
+  "build": 2,
   "description": "Fly between five worlds. Carve a river, build a temple, awaken a stone giant and stop time in a spellcraft sandbox.",
   "root": "src",
   "entry": "src/main.ts",

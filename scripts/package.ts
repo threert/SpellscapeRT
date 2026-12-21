@@ -100,11 +100,32 @@ async function verify() {
       ' bytes of code',
   )
 }
+// The regular site separates the JS for caching. An optional single HTML
+// file embeds the same module so a desktop browser can also open it offline.
+async function standalone(site: string) {
+  const page = await readFile(join(site, 'index.html'), 'utf8')
+  const scripts = [
+    ...page.matchAll(/<script\s+type="module"[^>]*\bsrc="\.\/(assets\/[\w.-]+\.js)"[^>]*><\/script>/g),
+  ]
+  assert.equal(scripts.length, 1, 'Expected a single Vite module')
+  const [tag, path] = scripts[0]
+  const code = await readFile(join(site, path), 'utf8')
+  const license = await readFile(join(root, 'LICENSE'), 'utf8')
+  const notice = await readFile(join(root, 'src/assets/credits.txt'), 'utf8')
+  const inline = code.replace(/<\/script/gi, (match) => match.replace('/', '\\/'))
+  const file = page.replace(tag, () => '<script type="module">\n' + inline + '\n</script>')
+  const folder = join(root, 'output')
+  await mkdir(folder, { recursive: true })
+  await writeFile(
+    join(folder, 'SpellscapeRT.html'),
+    file + '\n<!--\n' + license + '\n' + notice + '\n-->\n',
+  )
+}
 if (!process.argv.includes('--verify')) await bundle()
 await verify()
 if (process.argv.includes('--site')) {
   const site = join(root, 'dist')
-  await readFile(join(site, 'index.html'))
+  await standalone(site)
   await cp(out, join(site, 'threert/v1'), { recursive: true })
   for (const name of ['LICENSE', 'threert.json']) await copyFile(join(root, name), join(site, name))
   await mkdir(join(site, 'docs'), { recursive: true })

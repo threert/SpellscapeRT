@@ -71,10 +71,7 @@ function island(g: Game, skill: 'lift' | 'pilot' | 'dive', p: Vector3) {
   }
   if (skill === 'pilot') {
     if (g.pilot) {
-      g.pilot = undefined
-      b.state = 'rest'
-      b.origin.copy(b.at)
-      b.origin.y -= 9
+      g.leaveIsle()
       return
     }
     b.state = 'pilot'

@@ -170,9 +170,11 @@ export function movePlayer(g: Game, dt: number) {
   if (g.pilot) {
     const isle = g.pilot
     isle.at.addScaledVector(g.velocity, dt)
-    isle.at.y = clamp(isle.at.y, 5, 42)
+    isle.at.x = clamp(isle.at.x, -85, 85)
+    isle.at.z = clamp(isle.at.z, -85, 85)
+    isle.at.y = clamp(isle.at.y, Math.max(5, g.land.floor(isle.at.x, isle.at.z) + 4), 42)
     g.at.copy(isle.at)
-    g.at.y += 2.15
+    g.at.y += 2.19
   } else g.at.addScaledVector(g.velocity, dt)
   const p = g.at
   p.x = clamp(p.x, -85, 85)

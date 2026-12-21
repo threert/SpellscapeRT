@@ -171,7 +171,50 @@ function isle() {
       v.y += rng() * 0.28 * (5 - j) * 0.31
     },
   )
-  f.rod('leaf', 0x6c9c4c, vec(0, 1.1, 0), vec(0, 1.34, 0), 5.64, 5.5, 32)
+  f.rod('rock', 0x587143, vec(0, 1.1, 0), vec(0, 1.34, 0), 5.64, 5.5, 48)
+  // The helm doubles as a compass. The twin long inlays point down the valley.
+  const jade = 0x65efc6,
+    rim = 0xc8ac72,
+    granite = 0x687975
+  f.rod('stone', granite, vec(0, 1.31, 0), vec(0, 1.39, 0), 2.44, 2.34, 48)
+  f.rod('metal', 0x293e40, vec(0, 1.38, 0), vec(0, 1.405, 0), 1.72, 1.72, 48)
+  for (const r of [0.65, 0.85, 1.68, 1.77, 2.31, 4.55])
+    f.ring(
+      r === 0.85 || r === 1.77 ? 'light' : 'gold',
+      r === 0.85 || r === 1.77 ? jade : rim,
+      vec(0, r > 3 ? 1.36 : r > 1.74 ? 1.398 : 1.413, 0),
+      r,
+      0.016,
+      flat,
+      64,
+    )
+  for (let i = 0; i < 24; i++) {
+    const a = (TAU * i) / 24
+    f.place(vec(), turn(0, a), () => {
+      f.box('gold', rim, vec(0, 1.416, 1.53), vec(0.032, 0.013, i % 3 ? 0.14 : 0.25))
+      if (i % 3 === 0) {
+        f.box('stone', 0x415756, vec(0, 1.366, 3.36), vec(0.62, 0.07, 2.18))
+        f.box('light', jade, vec(0, 1.406, 3.4), vec(0.034, 0.018, 2.05))
+        f.box('gold', rim, vec(0, 1.419, 1.14), vec(0.27, 0.016, 0.27), turn(0, 0.785))
+        if (i % 6 === 0) {
+          f.rod('stone', 0x243d3e, vec(0, 1.34, 4.52), vec(0, 1.98, 4.52), 0.27, 0.14, 6)
+          f.ring('gold', rim, vec(0, 1.96, 4.52), 0.16, 0.03, flat, 16)
+          f.sphere('light', jade, vec(0, 2.15, 4.52), vec(0.098, 0.19, 0.098), turn(0, 0.2, 0), 0)
+        }
+      }
+    })
+  }
+  const flora = random(135)
+  for (let i = 0; i < 760; i++) {
+    const a = flora() * TAU,
+      d = 2.4 + flora() * 3
+    if (Math.abs(Math.sin(a * 4)) * d < 1.45) continue
+    const p = vec(d * Math.cos(a), 1.33, d * Math.sin(a))
+    const top = p.clone().add(vec((flora() - 0.5) * 0.14, 0.052 + flora() * 0.31, 0.045))
+    f.rod('leaf', rgb(i % 3 === 0 ? 0xcac565 : 0x849f55, 0.5 + flora() * 0.84), p, top, 0.035, 0.001, 3)
+    if (i % 8 === 0)
+      f.sphere('leaf', i % 16 ? 0xf5cd66 : 0xffdced, top, vec(0.067, 0.037, 0.061), undefined, 0)
+  }
   for (let i = 0; i < 65; i++) {
     const a = rng() * TAU,
       d = 4 + rng() * 1.64

@@ -431,11 +431,29 @@ function effect(b: Brush, e: Effect) {
       b.flare(pos, r * 0.36, c, 2 * fade)
       break
     }
-    case 'blast':
-    case 'meteor':
     case 'eclipse': {
+      const size = 1.37 * ease(0, 0.18, u) * ease(1, 0.73, u)
+      const moon = p.clone().add(vec(0, 2.43 + 1.26 * growth, 0))
+      const facing = frame(b.camera.position.clone().sub(moon)).q
+      b.cores.put(moon, facing, vec(size, size, size), 0x110827, 0.65)
+      b.ring(moon, size * 1.035, white, 3 * fade, facing)
+      b.arc(moon, facing, size * 1.014, 1 + t * 3, 3.86 + t * 3, 0.29, c, 3.1 * fade)
+      b.glow(moon, size * 6, c, 0.76 * fade)
+      b.seal(moon, size * 1.73, c, 1.1 * fade, -t, facing)
+      for (let j = 0; j < 8; j++) {
+        const q = turn(Math.PI / 2 + 0.26 * Math.sin(t * 2 + j * 4), j * 1.54 + t, 0.13)
+        const d = r * ease(0, 0.56, u) * (0.42 + 0.069 * j)
+        const angle = (TAU * j) / 8 + t * 3
+        b.arc(p.clone().add(vec(0, 0.75 + j * 0.16, 0)), q, d, angle, angle + 2.5, 0.092, c, 2.6 * fade)
+      }
+      b.seal(p.clone().add(vec(0, 0.16, 0)), 0.82 * r * growth, c, 0.98 * fade, t)
+      scatter(b, e, 84)
+      break
+    }
+    case 'blast':
+    case 'meteor': {
       const s = r * (0.12 + 0.88 * growth)
-      b.flare(p, s * 0.35, c, 3 * fade)
+      b.flare(p, s * 0.23, c, 2.2 * fade)
       for (let i = 0; i < 6; i++) {
         const h = p.clone().add(vec(0, s * 0.44 * i, 0))
         const k = 1 - i * 0.102
@@ -450,7 +468,7 @@ function effect(b: Brush, e: Effect) {
           c,
           4 * fade,
         )
-        b.glow(h, s * k * 3.1, c, 0.61 * fade)
+        b.glow(h, s * k * 3.1, c, 0.33 * fade)
       }
       b.seal(p.clone().add(vec(0, 0.17, 0)), s * 1.48, c, 1.8 * fade, -t)
       b.ray(p, p.clone().add(vec(0, 44, 0)), s * 0.42, c, 3 * fade)

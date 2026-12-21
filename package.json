@@ -23,7 +23,8 @@
     "format": "prettier --write src scripts tests vite.config.ts",
     "package:sdk": "node scripts/native.ts package && node scripts/package.ts --verify",
     "site": "npm run build && node scripts/package.ts --site",
-    "test:native": "node scripts/native.ts tour"
+    "test:native": "node scripts/native.ts tour",
+    "film": "node scripts/film.ts"
   },
   "dependencies": {
     "three": "0.187.0"

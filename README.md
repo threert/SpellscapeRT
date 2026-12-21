@@ -2,6 +2,8 @@
 
 <p align="center">
   <a href="https://threert.github.io/SpellscapeRT/"><strong>Play in the browser</strong></a> &nbsp;·&nbsp;
+  <a href="https://threert.github.io/SpellscapeRT/preview.mp4">Watch 34 seconds</a> &nbsp;·&nbsp;
+  <a href="https://github.com/threert/SpellscapeRT/releases/latest/download/SpellscapeRT.html">Download offline</a> &nbsp;·&nbsp;
   <a href="docs/controls.md">Controls</a> &nbsp;·&nbsp;
   <a href="docs/development.md">Build and test</a> &nbsp;·&nbsp;
   <a href="README.zh-CN.md">简体中文</a>
@@ -32,6 +34,8 @@ SpellscapeRT is a single-player sandbox built with **three.js**, **ThreeRT** and
 With a compatible [ThreeRT player](https://threert.dev/download/) installed, select **Open in ThreeRT** on the [title screen](https://threert.github.io/SpellscapeRT/?intro=1&lang=en). The repository descriptor is [threert.json](threert.json). The [native package](https://threert.github.io/SpellscapeRT/threert/v1/files.json) uses the host's renderer and TSL modules. Hardware ray tracing depends on the device and runtime.
 
 The [browser version](https://threert.github.io/SpellscapeRT/) uses WebGPU with a [WebGL 2 fallback](https://threert.github.io/SpellscapeRT/?gl=1). It needs no account or native runtime. Progress and lighting presets stay in local storage where available. Reloading starts a new scene.
+
+For offline play, download [SpellscapeRT.html](https://github.com/threert/SpellscapeRT/releases/latest/download/SpellscapeRT.html) and open it in a recent desktop browser. All of the game code, art and sound fit in one file of roughly 1 MB.
 
 ## Build from source
 

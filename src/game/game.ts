@@ -443,7 +443,17 @@ export class Game {
     else this.zoom = clamp(this.zoom / factor, 3.4, 13)
     this.updateAim()
   }
+  leaveIsle() {
+    if (!this.pilot) return
+    const isle = this.pilot
+    this.pilot = undefined
+    isle.state = 'rest'
+    isle.origin.copy(isle.at)
+    isle.origin.y -= 9
+  }
   toggleSword() {
+    // Ground combat and steering have mutually exclusive movement rules.
+    this.leaveIsle()
     this.sword = !this.sword
     this.marker = undefined
     this.pose = undefined

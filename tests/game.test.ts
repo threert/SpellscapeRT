@@ -255,3 +255,21 @@ test('charge changes casting radius, and adjacent water feeds an orb', () => {
   for (const chord of ['3', '4', '5', 'Tab+3', 'Tab+RMB+3']) assert(size(chord, 0.1) < size(chord, 1.4))
   assert(size('Tab+3', 1.4, true) > size('Tab+3', 1.4) * 1.4)
 })
+
+test('island and pilot stay together at the edge, then sword stance disembarks', () => {
+  const g = new Game()
+  g.load(2, false)
+  use(g, 'Tab+0')
+  use(g, 'Tab+RMB+Space')
+  const isle = g.pilot
+  assert(isle)
+  use(g, 'Shift+D+Q', 7)
+  assert.equal(isle.at.x, 85)
+  assert.equal(g.at.x, isle.at.x)
+  assert(isle.at.y <= 42 && g.at.y > isle.at.y)
+  g.press('K')
+  wait(g, 0.25)
+  assert(!g.pilot && g.sword)
+  assert.equal(isle.state, 'rest')
+  assert(g.at.y < isle.at.y)
+})

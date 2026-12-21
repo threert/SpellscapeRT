@@ -2,6 +2,8 @@
 
 <p align="center">
   <a href="https://threert.github.io/SpellscapeRT/?lang=zh"><strong>直接试玩</strong></a> &nbsp;·&nbsp;
+  <a href="https://threert.github.io/SpellscapeRT/preview.mp4">34 秒实机演示</a> &nbsp;·&nbsp;
+  <a href="https://github.com/threert/SpellscapeRT/releases/latest/download/SpellscapeRT.html">下载离线版</a> &nbsp;·&nbsp;
   <a href="docs/controls.md">键位与连招</a> &nbsp;·&nbsp;
   <a href="docs/development.md">开发与测试</a> &nbsp;·&nbsp;
   <a href="README.md">English</a>
@@ -32,6 +34,8 @@
 安装兼容的 [ThreeRT 客户端](https://threert.dev/download/)后，在[标题页](https://threert.github.io/SpellscapeRT/?intro=1&lang=zh)选择「用 ThreeRT 打开」。也可以在客户端中输入 `threert://github.com/threert/SpellscapeRT`。项目由 [threert.json](threert.json) 描述，[原生包](https://threert.github.io/SpellscapeRT/threert/v1/files.json)直接使用宿主提供的渲染器和 TSL。硬件光追取决于设备与运行时支持。
 
 [网页](https://threert.github.io/SpellscapeRT/?lang=zh)优先使用 WebGPU，也可[强制使用 WebGL 2](https://threert.github.io/SpellscapeRT/?lang=zh&gl=1)。无需登录。设备支持本地存储时，图鉴、偏好和手动保存的调色参数会留在本机。重新加载会重建场景。
+
+也可下载 [SpellscapeRT.html](https://github.com/threert/SpellscapeRT/releases/latest/download/SpellscapeRT.html)，用较新的桌面浏览器打开。单文件约 1 MB，代码、画面和声音均可离线运行。
 
 ## 从源码运行
 
