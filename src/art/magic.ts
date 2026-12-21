@@ -1,3 +1,5 @@
+import type { Play } from '../fx/timeline.ts'
+import { effects, isMove, type Spell } from '../game/cues.ts'
 import * as T from 'three/webgpu'
 import { palette as pal, structures, tint } from '../game/catalog.ts'
 import type { Effect, Shot } from '../game/entities.ts'
@@ -682,7 +684,7 @@ export function magic(scene: T.Scene, camera: T.Camera) {
   const rand = random(280)
   const flecks = Array.from({ length: 350 }, () => vec(rand() * 52 - 26, rand() * 17, rand() * 50 - 35))
   const banks = Array.from({ length: 51 }, () => vec(rand() * 78 - 39, rand() * 0.9, rand() * 62 - 49))
-  return (g: View, grade: Grade, opening = false) => {
+  return (g: View, grade: Grade, opening = false, playing?: ReadonlyMap<Spell, Play>) => {
     const t = g.clock
     const thickness = [0.44, 1.1, 0.73, 1.17, 0.54][g.world] * grade.drift
     if (thickness > 0) {
@@ -697,7 +699,7 @@ export function magic(scene: T.Scene, camera: T.Camera) {
         b.vapour.put(v, camera.quaternion, size, climates[g.world].fog, 1.03)
       }
     }
-    if (opening) {
+    if (opening && !playing?.has('hole')) {
       const p = vec(1.25, 6 + 0.12 * Math.sin(t * 0.6), -3)
       implosion(b, p, 3.52, t * 0.45, 0xd3a3ff, 56)
       b.glow(p, 25, 0xd8a3ff, 0.45)
@@ -754,9 +756,27 @@ export function magic(scene: T.Scene, camera: T.Camera) {
         b.arc(gate.at, q, r * (0.91 + i * 0.024), t * 3 + i * 1.6, t * 3 + i * 1.6 + 2.7, 0.089, c, 1.8)
       b.glow(gate.at, r * 3.6, c, 0.58)
     }
-    prepare(b, g)
-    for (const s of g.shots) projectile(b, s, t)
-    for (const e of g.effects) effect(b, e)
+    if (!g.cast || !isMove(g.cast.art) || !playing?.get(effects[g.cast.art])?.holding) prepare(b, g)
+    for (const s of g.shots) {
+      if (s.art === 'meteor' && s.origin && playing?.has('rift')) continue
+      if (isMove(s.art)) {
+        const play = playing?.get(effects[s.art])
+        if (play && (play.cue.missile === s.id || s.art === 'swords' || s.art === 'shower')) continue
+      }
+      projectile(b, s, t)
+    }
+    for (const e of g.effects) {
+      const play = isMove(e.art) ? playing?.get(effects[e.art]) : undefined
+      if (e.art === 'meteor' && e.origin === 'shower' && playing?.has('field')) continue
+      if (e.art === 'meteor' && !e.origin) {
+        effect(b, e)
+        continue
+      }
+      if (play && !play.holding && e.art !== 'hole' && e.origin !== 'shower') continue
+      if (play && e.art === 'hole' && e.at.distanceToSquared(play.position) < 0.01) continue
+      if (e.art === 'thunder' && e.radius < 3 && playing?.has('eye')) continue
+      effect(b, e)
+    }
     b.finish()
   }
 }

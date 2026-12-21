@@ -1,6 +1,6 @@
 {
   "name": "spellscape-rt",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "A flight and spellcraft sandbox in five worlds, built with Three.js and ThreeRT.",
   "private": true,
   "type": "module",
@@ -24,9 +24,16 @@
     "package:sdk": "node scripts/native.ts package && node scripts/package.ts --verify",
     "site": "npm run build && node scripts/package.ts --site",
     "test:native": "node scripts/native.ts tour",
-    "film": "node scripts/film.ts"
+    "test:vfx:native": "node scripts/native.ts effects",
+    "import:vfx": "node scripts/import-vfx.mjs",
+    "film": "node scripts/film.ts",
+    "score": "node scripts/score.ts",
+    "test:vfx": "node tests/vfx.ts",
+    "windows": "npm run desktop && npm run score -- --effects && node scripts/windows.ts"
   },
   "dependencies": {
+    "@threert/vfx": "0.1.2",
+    "fflate": "0.8.4",
     "three": "0.187.0"
   },
   "devDependencies": {

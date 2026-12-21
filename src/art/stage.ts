@@ -1,9 +1,11 @@
+import { frameSpell } from './framing.ts'
+import { director, WorldPass } from '../fx/director.ts'
 import { gradeOf } from './light.ts'
 import { magic } from './magic.ts'
 import { actors } from './actors.ts'
 import { hero } from './hero.ts'
 import * as T from 'three/webgpu'
-import { pass, uniform, uv, vec3, vec4, mix, dot } from 'three/tsl'
+import { uniform, uv, vec3, vec4, mix, dot } from 'three/tsl'
 import { bloom } from 'three/addons/tsl/display/BloomNode.js'
 import { type View } from '../game/reel.ts'
 import { clamp, ease, vec } from '../game/terrain.ts'
@@ -47,8 +49,11 @@ export async function stage(canvas: HTMLCanvasElement, webgl = false) {
     tex = grain(),
     m = materials(tex)
   scene.name = 'SpellscapeRT'
-  const pass3D = pass(scene, camera),
-    beauty = pass3D.getTextureNode()
+  const vfx = director(renderer, camera, new URLSearchParams(location.search).get('vfx'))
+  const pass3D = new WorldPass(T.PassNode.COLOR, scene, camera),
+    // Limit outliers before a bright pixel is spread over every bloom level.
+    beauty = pass3D.getTextureNode().clamp(0, 64)
+  pass3D.after = vfx.draw
   const glow = bloom(beauty, 0.24, 0.37, 1.1)
   const vignette = uv().sub(0.5).length().pow(2.2).mul(0.82).oneMinus()
   const grade = uniform(new T.Color(1, 1, 1)),
@@ -134,7 +139,7 @@ export async function stage(canvas: HTMLCanvasElement, webgl = false) {
     const progress = pose ? pose.age / pose.duration : 0
     const release = pose ? ease(1, 0.58, progress) : 0
     const charge = g.cast ? ease(0, 0.45, g.cast.life) : 0
-    if (g.cast || pose) {
+    if (!frameSpell(g, camera, vfx.available) && (g.cast || pose)) {
       const skill = g.cast?.art ?? pose!.art
       const wide = [
         'cleave',
@@ -215,16 +220,21 @@ export async function stage(canvas: HTMLCanvasElement, webgl = false) {
         clamp(recent.radius * 12, 1, 150) * Math.max(0, 1 - recent.age / Math.min(1.3, recent.life))
     }
     const p = compare || prologue !== -1 ? defaults : grades[g.world]
-    const { air, sunLight, climate, hemi } = weather
+    const playing = vfx.prepare(g, prologue === 0, quality)
+    const fade = vfx.light(focus)
+    const { air, sunLight, climate, hemi, daylight } = weather
+    daylight.value = 1 - fade
+    scene.environmentIntensity = (g.world === 1 ? 1.08 : 1.18) * (1 - 0.76 * fade)
     air.density = climate.density * p.fog
     air.color.setHex(climate.fog)
     air.color.r *= p.mistR
     air.color.g *= p.mistG
     air.color.b *= p.mistB
-    hemi.intensity = (g.world === 1 ? 0.95 : 1.28) * p.fill
-    sunLight.intensity = climate.power * p.sun
+    air.color.multiplyScalar(1 - fade * 0.62)
+    hemi.intensity = (g.world === 1 ? 0.95 : 1.28) * p.fill * (1 - 0.54 * fade)
+    sunLight.intensity = climate.power * p.sun * (1 - fade) ** 1.5
     renderer.toneMappingExposure = (dimmed ? 0.28 : 0.94) * 2 ** p.exposure
-    glow.strength.value = [0.15, 0.21, 0.24][quality] * p.glow
+    glow.strength.value = [0.15, 0.21, 0.24][quality] * p.glow * (1 + 0.32 * fade)
     const { earth, waterMaterial, streamMaterial, reflection, ripples } = floor
     earth.color.setRGB(p.landR, p.landG, p.landB)
     earth.normalScale.setScalar(0.65 * p.relief)
@@ -237,7 +247,7 @@ export async function stage(canvas: HTMLCanvasElement, webgl = false) {
     ripples.value = 0.008 * p.ripples
     for (const water of [waterMaterial, streamMaterial]) {
       water.normalScale.set(0.085 * p.ripples, 0.14 * p.ripples)
-      water.roughness = clamp(0.18 + (1 - p.reflection) * 0.24, 0.05, 0.8)
+      water.roughness = clamp(0.18 + fade * 0.148 + (1 - p.reflection) * 0.24, 0.05, 0.8)
     }
     saturation.value = (g.stopped ? 0.34 : g.cast?.art === 'scan' ? 0.16 : 1.09) * p.saturation
     grade.value.copy(g.stopped || g.cast?.art === 'scan' ? cool : neutral)
@@ -246,13 +256,15 @@ export async function stage(canvas: HTMLCanvasElement, webgl = false) {
     flash.value = g.transition ** 3 * 0.54
     current.objects(g)
     actor(g)
-    drawMagic(g, p, prologue === 0)
+    drawMagic(g, p, prologue === 0, playing)
     pipeline.render()
   }
   return {
     scene,
     camera,
+    hdr: pass3D.renderTarget,
     renderer,
+    vfx,
     draw,
     resize,
     settings,

@@ -344,6 +344,7 @@ export function cast(g: Game, skill: Art, power = 1, drawn = false) {
       g.animate(skill, 2, p, power)
       g.later(0.68, () => {
         const s = g.projectile('meteor', from, p, 34, 1.45 * size, 12 * size)
+        s.origin = skill
         s.color = c
         s.potency = size
       })

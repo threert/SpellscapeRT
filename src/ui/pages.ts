@@ -60,7 +60,7 @@ export function opening(lang: Lang, i: number, touch: boolean) {
       <h1 class="${lang === 'en' ? 'latin' : ''}">${topic}</h1>
       <div class="filigree"><span></span></div>
       <p>${copy}</p>
-      <div class="learn">${key(['H', 'T', 'U'][i])} ${hint}</div>
+      <div class="learn">${key(['H', 'T', 'U'][i])} ${hint}${i === 0 ? button('showcase', '▷ &nbsp;' + t('特效演示', 'Spell reel', '術式演武'), 'reel-link') : ''}</div>
       <div class="advance">${
         button('next', next + (touch ? '' : key('Enter')) + '<b>⟶</b>', 'gold') +
         (i === 2 ? '' : button('skip', t('跳过', 'Skip', 'スキップ') + (touch ? '' : key('Esc')), 'skip'))

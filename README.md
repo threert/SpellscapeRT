@@ -2,8 +2,9 @@
 
 <p align="center">
   <a href="https://threert.github.io/SpellscapeRT/"><strong>Play in the browser</strong></a> &nbsp;·&nbsp;
-  <a href="https://threert.github.io/SpellscapeRT/preview.mp4">Watch 34 seconds</a> &nbsp;·&nbsp;
+  <a href="https://threert.github.io/SpellscapeRT/preview.mp4">Watch 53 seconds</a> &nbsp;·&nbsp;
   <a href="https://github.com/threert/SpellscapeRT/releases/latest/download/SpellscapeRT.html">Download offline</a> &nbsp;·&nbsp;
+  <a href="https://threert.github.io/SpellscapeRT/?showcase=hole&amp;lang=en">Spell reel</a> &nbsp;·&nbsp;
   <a href="docs/controls.md">Controls</a> &nbsp;·&nbsp;
   <a href="docs/development.md">Build and test</a> &nbsp;·&nbsp;
   <a href="README.zh-CN.md">简体中文</a>
@@ -13,7 +14,23 @@
 
 Fly down a canyon, carve a river and turn it to ice. Stop time, fill the air with blades, then step aside and let them fly. A spell can pull a rock from the ground, break a tower or turn a stone giant into your traveling companion.
 
-SpellscapeRT is a single-player sandbox built with **three.js**, **ThreeRT** and TypeScript. The same simulation and scene run in the browser and on the native hybrid renderer. Geometry, textures, character poses, spell effects and the score are generated in code. The cover is a native hardware ray tracing capture. The four views below are from the browser.
+SpellscapeRT is a single-player sandbox built with **three.js**, **ThreeRT** and TypeScript. The same simulation and scene run in the browser and on the native hybrid renderer. It combines procedural worlds and original characters with [ThreeRT VFX](https://vfx.threert.dev/) and a live Web Audio score. The cover and spell gallery are hardware ray tracing captures from ThreeRT on Metal.
+
+## Spell reel
+
+Open the [interactive reel](https://threert.github.io/SpellscapeRT/?showcase=hole&lang=en) or press **Shift + J** during play. Turn on music, change spells with **← / →**, pause with **P**, replay the current cast with **Space** and return with **Esc**. This runs in a separate simulation and leaves your world and discoveries intact. Some moves use bright flashes.
+
+| [Sky Rift](https://threert.github.io/SpellscapeRT/?showcase=rift&lang=en) | [Blade Formation](https://threert.github.io/SpellscapeRT/?showcase=court&lang=en) |
+|---|---|
+| ![A tear in the sky opens onto a star field](docs/vfx/rift.webp) | ![A huge ice sword lands in a circle of blades](docs/vfx/court.webp) |
+| [World Splitter](https://threert.github.io/SpellscapeRT/?showcase=ex&lang=en) | [Blossom Bow](https://threert.github.io/SpellscapeRT/?showcase=bloom&lang=en) |
+| ![A red slash cuts across the water](docs/vfx/ex.webp) | ![A luminous flower opens over the stone circle](docs/vfx/bloom.webp) |
+
+- **ThreeRT and WebGPU** play 13 [ThreeRT effects](docs/effects.md) in the scene. They follow your hand, aim, projectiles and impacts. WebGL 2 and [lite mode](https://threert.github.io/SpellscapeRT/?lang=en&vfx=lite) use five lighter ThreeRT variants alongside the game's procedural effects.
+- **[Fallen Orbit](https://threert.github.io/SpellscapeRT/Fallen-Orbit.mp3)** is the original 144 BPM theme. The beat changes with sword stance, combat and time stop. **M** toggles music and **N** toggles effects. Audio starts on interaction and requires Web Audio or the [standalone Windows companion](docs/development.md#windows-sound).
+
+## Around the worlds
+
 
 | [Fallen Orbit](https://threert.github.io/SpellscapeRT/?play=1&world=0) | [Verdant Vale](https://threert.github.io/SpellscapeRT/?play=1&world=2) |
 |---|---|
@@ -35,7 +52,7 @@ With a compatible [ThreeRT player](https://threert.dev/download/) installed, sel
 
 The [browser version](https://threert.github.io/SpellscapeRT/) uses WebGPU with a [WebGL 2 fallback](https://threert.github.io/SpellscapeRT/?gl=1). It needs no account or native runtime. Progress and lighting presets stay in local storage where available. Reloading starts a new scene.
 
-For offline play, download [SpellscapeRT.html](https://github.com/threert/SpellscapeRT/releases/latest/download/SpellscapeRT.html) and open it in a recent desktop browser. All of the game code, art and sound fit in one file of roughly 1 MB.
+For offline play, download [SpellscapeRT.html](https://github.com/threert/SpellscapeRT/releases/latest/download/SpellscapeRT.html) and open it in a recent desktop browser. All of the game code, art and sound fit in one file of roughly 85 MiB.
 
 ## Build from source
 
@@ -52,6 +69,6 @@ npm run dev
 
 ## Origin and license
 
-This is an independent reimplementation inspired by [术境 · Spellscape v1](https://meshy.land/g/spellscape-pp4uxn2byqco). The reference was a Unity WebGL distribution with a web launcher. Its Unity project and C# sources were unavailable. The controls and interactions were studied through the playable build, then implemented here with new code, procedural art and synthesized sound. The maps, two travelers, tuning, camera work and final challenge sequence are this project's interpretations. No original Unity binaries, meshes, textures or recordings are distributed here.
+This is an independent reimplementation inspired by [术境 · Spellscape v1](https://meshy.land/g/spellscape-pp4uxn2byqco). The reference was a Unity WebGL distribution with a web launcher. Its Unity project and C# sources were unavailable. The controls and interactions were studied through the playable build, then implemented here with new code, procedural art and synthesized sound. The maps, two travelers, tuning, camera work and final challenge sequence are this project's interpretations. The Unity distribution is not included. The separately distributed effects come from the public ThreeRT gallery.
 
-The new work is available under the [MIT License](LICENSE). See the [three.js notice](src/assets/credits.txt). ThreeRT clients and SDKs are distributed separately.
+The original game code and music are available under the [MIT License](LICENSE). The [effects and credits](docs/effects.md) list the source packs and adaptations. [Notices](src/assets/credits.txt) cover three.js, @threert/vfx and fflate. ThreeRT clients and SDKs are distributed separately.

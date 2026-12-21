@@ -29,7 +29,7 @@ export function input(app: App, s: Stage, canvas: HTMLCanvasElement) {
     if (e.altKey || e.ctrlKey || e.metaKey || e.isComposing) return
     const k = code(e)
     if (
-      !/^([-0-9A-Z=]|Arrow(Left|Right|Down|Up)|F[124679]|Escape|Space|Tab|Enter|Shift|BracketRight)$/.test(
+      !/^([-0-9A-Z=]|Arrow(Left|Right|Down|Up)|F[1234679]|Escape|Space|Tab|Enter|Shift|BracketRight)$/.test(
         k,
       )
     )

@@ -261,6 +261,48 @@ async function touch() {
   await shot(page, '13-touch-book')
   await page.close()
 }
+async function reel() {
+  const page = await browser.newPage({ viewport: { width: 1152, height: 648 } })
+  listen(page)
+  await open(page, 'intro=1&lang=zh')
+  await page.locator('button[data-action=showcase]').click()
+  await page.waitForFunction(
+    () =>
+      window.app.demo?.id === 'hole' && window.s.vfx.playing.has('hole') && window.app.demo.game.time > 2,
+    undefined,
+    { timeout: 60000 },
+  )
+  await page.keyboard.press('p')
+  const paused = await page.evaluate(() => window.app.demo!.game.time)
+  await shot(page, '16-reel')
+  assert.equal(await page.evaluate(() => window.app.demo!.game.time), paused)
+  await page.keyboard.press('m')
+  await page.keyboard.press('n')
+  await page.waitForFunction(() => {
+    const bus = window.app.audio.mix
+    return bus && bus.music.gain.value === 0 && bus.effects.gain.value === 0
+  })
+  await page.keyboard.press('m')
+  await page.keyboard.press('n')
+  await page.keyboard.press('ArrowRight')
+  await page.waitForFunction(
+    () => window.app.demo?.id === 'qi' && window.s.vfx.playing.has('qi'),
+    undefined,
+    { timeout: 60000 },
+  )
+  await page.keyboard.press('Space')
+  await page.waitForFunction(() => window.app.demo!.game.time < 1.2)
+  await page.keyboard.press('Escape')
+  await page.waitForFunction(() => window.app.active())
+  assert.equal(await page.evaluate(() => window.g.cues.length), 0)
+  assert.equal(await page.evaluate(() => window.app.audio.audible), true)
+  await page.keyboard.press('Shift+j')
+  assert.equal(await page.evaluate(() => window.app.demo?.id), 'hole')
+  await page.keyboard.press('F3')
+  assert(await page.evaluate(() => window.app.active()))
+  await page.close()
+}
+
 async function offline() {
   const file = join(root, 'output', 'SpellscapeRT.html')
   const page = await browser.newPage({
@@ -280,6 +322,9 @@ async function offline() {
   await page.keyboard.press('7')
   await page.waitForFunction(() => window.g.shots.length > 0)
   assert.equal(await page.evaluate(() => window.app.c.lang), 'ja')
+  await page.evaluate(() => window.s.vfx.preload('hole'))
+  assert.deepEqual(await page.evaluate(() => [...window.s.vfx.errors]), [])
+  assert(await page.evaluate(() => window.s.vfx.loaded.has('hole')))
   assert.deepEqual(requests, [])
   await shot(page, '15-offline')
   await page.close()
@@ -306,7 +351,10 @@ async function packaged() {
   assert.equal(plan.id, 'app.threert.spellscape')
   const files = new Map<string, Buffer>()
   for (const [name, info] of Object.entries(plan.files) as [string, { sha256: string; bytes: number }][]) {
-    assert(['game.js', 'index.html', 'assets/credits.txt'].includes(name))
+    assert(
+      ['game.js', 'index.html', 'assets/credits.txt'].includes(name) ||
+        /^assets\/vfx\/[a-zA-Z]+\.bin$/.test(name),
+    )
     const res = await page.request.get(packageBase + name)
     assert(res.ok(), name + ' missing')
     const bytes = await res.body()
@@ -314,6 +362,7 @@ async function packaged() {
     assert.equal(info.bytes, bytes.length)
     files.set(name, bytes)
   }
+  assert.equal([...files.keys()].filter((k) => k.endsWith('.bin')).length, 18)
   const html = files.get('index.html')!.toString('utf8')
   assert.equal(plan.modules['game.js'].length, files.get('game.js')!.toString('utf8').length)
   await page.route(packageBase + 'index.html*', (r) =>
@@ -331,14 +380,17 @@ async function packaged() {
   await page.goto(packageBase + 'index.html?play=1&gl=1&test=1')
   await page.locator('body[data-ready]').waitFor({ timeout: 60000 })
   assert.equal(await page.evaluate(() => window.s.backend), 'WebGL 2')
-  await page.keyboard.press('6')
-  await page.waitForFunction(() => window.g.clock > 0.8)
+  await page.evaluate(() => window.s.vfx.preload('qi'))
+  await page.keyboard.down('1')
+  await page.waitForFunction(() => window.s.vfx.playing.get('qi')?.holding && window.g.charge > 0.53)
+  await page.keyboard.up('1')
   await shot(page, '14-package-webgl')
   await page.close()
 }
 try {
   await keyboard()
   await touch()
+  await reel()
   await packaged()
   if (!process.env.SPELLSCAPE_URL) await offline()
   assert.deepEqual(problems, [])

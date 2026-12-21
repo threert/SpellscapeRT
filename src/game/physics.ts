@@ -11,6 +11,7 @@ import {
   type Gate,
   type Shot,
 } from './entities.ts'
+import { arrive } from './cues.ts'
 import type { Game } from './game.ts'
 import { TAU, clamp, distance, ease, vec } from './terrain.ts'
 import { freeze, ignite } from './spells.ts'
@@ -394,9 +395,10 @@ function impact(g: Game, s: Shot) {
               ? 3.5
               : Math.max(0.8, s.r * 2))
   const floor = g.land.surface(at.x, at.z)
+  if (s.art === 'star') arrive(g, s, at)
   if (s.art === 'meteor' || s.art === 'shower') {
     g.land.add('crater', floor, r * 0.72, -r * 0.25)
-    g.fx('meteor', at, r, palette.amber, 1.42)
+    g.fx('meteor', at, r, palette.amber, 1.42).origin = s.origin ?? s.art
     g.play('impact', 1.4)
   } else if (s.art === 'water') {
     g.land.erase(floor, r, 'fire')
@@ -407,6 +409,7 @@ function impact(g: Game, s: Shot) {
   else if (s.art === 'hole') {
     const core = at.clone()
     core.y = Math.max(core.y, floor.y + 4.3 * s.potency)
+    arrive(g, s, core)
     g.fx('hole', core, 7.4 * s.potency, palette.lilac, 5)
     g.play('hole', 1.5)
     return

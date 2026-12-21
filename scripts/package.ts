@@ -113,7 +113,22 @@ async function standalone(site: string) {
   const license = await readFile(join(root, 'LICENSE'), 'utf8')
   const notice = await readFile(join(root, 'src/assets/credits.txt'), 'utf8')
   const inline = code.replace(/<\/script/gi, (match) => match.replace('/', '\\/'))
-  const file = page.replace(tag, () => '<script type="module">\n' + inline + '\n</script>')
+  const folderOfPacks = join(out, 'assets/vfx')
+  const streams: string[] = []
+  for (const name of (await readdir(folderOfPacks)).sort()) {
+    assert(/^[a-zA-Z]+\.bin$/.test(name))
+    const bytes = await readFile(join(folderOfPacks, name))
+    streams.push(
+      '<script type="application/octet-stream" id="vfx-' +
+        name.slice(0, -4) +
+        '">' +
+        bytes.toString('base64') +
+        '</script>',
+    )
+  }
+  const file = page
+    .replace(tag, () => '<script type="module">\n' + inline + '\n</script>')
+    .replace('</body>', () => streams.join('\n') + '\n</body>')
   const folder = join(root, 'output')
   await mkdir(folder, { recursive: true })
   await writeFile(

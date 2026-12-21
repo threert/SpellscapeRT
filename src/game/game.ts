@@ -32,10 +32,12 @@ import {
 import { clamp, distance, random, Terrain, vec } from './terrain.ts'
 import { beginHold, cast, interrupt, releaseHold, updateHold } from './spells.ts'
 import { moveActors, moveShots, movePlayer, swarm, updateFields } from './physics.ts'
+import { release, type CastCue } from './cues.ts'
 import { Reel } from './reel.ts'
 
 export type Toast = { text: Words; time: number; gold: boolean }
-export type Cue = { skill: Effect['art']; power: number }
+export type Accent = 'collapse' | 'swordfall' | 'flourish' | 'rupture' | 'draw' | 'thrust'
+export type Cue = { skill: Effect['art'] | Accent; power: number }
 export const playerHeight = 1.94
 export class Game {
   world = 0
@@ -48,6 +50,7 @@ export class Game {
   objects: Body[] = []
   gates: Gate[] = []
   waygate?: Gate
+  cues: CastCue[] = []
   effects: Effect[] = []
   shots: Shot[] = []
   sounds: Cue[] = []
@@ -153,6 +156,7 @@ export class Game {
     this.marker = this.cast = this.pilot = this.waygate = this.pose = this.toast = this.guide = undefined
     this.planned = []
     this.objects = []
+    this.cues = []
     this.effects = []
     this.shots = []
     this.sounds = []
@@ -227,6 +231,7 @@ export class Game {
   }
   animate(skill: Art, duration: number, target = this.target, power = 1) {
     this.pose = { art: skill, age: 0, duration, from: this.at.clone(), target: target.clone(), power }
+    release(this, skill, target, power)
     this.play(skill, power)
   }
   projectile(
@@ -498,6 +503,7 @@ export class Game {
     this.time += dt
     const worldDt = this.stopped ? 0 : dt
     this.clock += worldDt
+    while (this.cues.length && this.clock - this.cues[0].time > 13) this.cues.shift()
     this.atlas.tick(dt)
     this.transition = Math.max(0, this.transition - dt)
     this.shake *= Math.exp(-dt * 7.4)

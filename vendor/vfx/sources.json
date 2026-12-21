@@ -1,0 +1,159 @@
+[
+  {
+    "name": "Thunder Strike",
+    "id": "thunder",
+    "slug": "thunder-strike",
+    "duration": 6.4,
+    "release": 0.82,
+    "poster": 2.2,
+    "sha256": "6696515bace9babe7e11ae269293d816cec6c45931151b033a337080475512a3"
+  },
+  {
+    "name": "Blossom Bow",
+    "id": "bloom",
+    "slug": "blossom-bow",
+    "duration": 11.95,
+    "release": 3.5,
+    "poster": 9.16,
+    "sha256": "9a576ba8ddc65e903e2c475eb28bcb2a82a139187475dadb2f526012a70d5ce1"
+  },
+  {
+    "name": "Moonlit Blade",
+    "id": "sword",
+    "slug": "moonlit-blade",
+    "duration": 14.8,
+    "release": 0.1,
+    "poster": 11.03,
+    "sha256": "a09ea2a352a79a0478e940d03cb867b84f036d8d20a77e945a63184cab9b1b07"
+  },
+  {
+    "name": "Solar Cannon",
+    "id": "qi",
+    "slug": "solar-cannon",
+    "duration": 6.4,
+    "release": 2.55,
+    "poster": 3.56,
+    "sha256": "46e5c5e2339b118337e587c629e837007398718dfc95b409f8cf893c04b9e988"
+  },
+  {
+    "name": "Crimson Tempest",
+    "id": "eye",
+    "slug": "crimson-tempest",
+    "duration": 9.3,
+    "release": 0.094,
+    "poster": 2.93,
+    "sha256": "aa1404ae51fc6ec89e4d2d889deec9dbac48f0cb3c4b2ac17c97386cb47bf60e"
+  },
+  {
+    "name": "Singularity",
+    "id": "hole",
+    "slug": "singularity",
+    "duration": 6.9,
+    "release": 0.7,
+    "poster": 3.03,
+    "sha256": "2e8e8a7158c975fa34861cfb70e094e30a23f8124a8a8600c5a25440b4645b29"
+  },
+  {
+    "name": "Signal Barrage",
+    "id": "scan",
+    "slug": "signal-barrage",
+    "duration": 7.1,
+    "release": 3,
+    "poster": 4.26,
+    "sha256": "7d7e00fa6c51d3cb45825f6c20b12978c84cfad5f42faccc9a095fae79dfc23f"
+  },
+  {
+    "name": "Blade Formation",
+    "id": "court",
+    "slug": "blade-formation",
+    "duration": 9.9,
+    "release": 0.094,
+    "poster": 6.9,
+    "sha256": "838edd3755998a0d7f34a6d8dd1a2fafa94e5c4b4fd79fead5a07e57b6c14b09"
+  },
+  {
+    "name": "World Splitter",
+    "id": "ex",
+    "slug": "world-splitter",
+    "duration": 10.2,
+    "release": 0.094,
+    "poster": 6.9,
+    "sha256": "d6047dc96c9289a1b42c80004e83218d16faf6c1b6961ff5a8ca4f18ddf3d30c"
+  },
+  {
+    "name": "Celestial Downpour",
+    "id": "field",
+    "slug": "celestial-downpour",
+    "duration": 6.3,
+    "release": 0.13,
+    "poster": 3.48,
+    "sha256": "fc4393e21233a29bb82bf166a32afbcc002c511ecfaec7b88d28befc7ef5220b"
+  },
+  {
+    "name": "Detonation",
+    "id": "blast",
+    "slug": "detonation",
+    "duration": 14.4,
+    "release": 0.65,
+    "poster": 3.4,
+    "sha256": "5adae514c3d458272bf55159579cc9d96f97908da1341129630f1c299c510f96"
+  },
+  {
+    "name": "Cyclone Shuriken",
+    "id": "blade",
+    "slug": "cyclone-shuriken",
+    "duration": 9.9,
+    "release": 2.65,
+    "poster": 2.45,
+    "sha256": "4c1b3f2b795469f2aa871c79d6559928dd8155debbd6ad76133ca0c2ea16d247"
+  },
+  {
+    "name": "Sky Rift",
+    "id": "rift",
+    "slug": "sky-rift",
+    "duration": 16.2,
+    "release": 1,
+    "poster": 7.1,
+    "sha256": "d934fdd77644f4aea5aa5c10e2ce0d457771b15ea978d1b5bed98a20cb01338f"
+  },
+  {
+    "name": "Call Lightning",
+    "id": "thunderLite",
+    "slug": "call-lightning",
+    "duration": 6.4,
+    "release": 0.82,
+    "sha256": "2e3040c228568318ba4e2a81c4430a6e6030880f2d281ac70f797fd3d3ac7a4d"
+  },
+  {
+    "name": "Black Hole",
+    "id": "holeLite",
+    "slug": "black-hole",
+    "duration": 6.9,
+    "release": 0.7,
+    "sha256": "aea8d5609d76fbca6d08b394c6b8eb355094cf9d59d774b9cb2b3ac5a08a81d0"
+  },
+  {
+    "name": "Spiral Shuriken",
+    "id": "bladeLite",
+    "slug": "spiral-shuriken",
+    "duration": 9.9,
+    "release": 2.65,
+    "sha256": "1e61930a52347988d61ed0b3ce596f5bcf1e5caa2703c1c5aa7e0d548f4c6c15"
+  },
+  {
+    "name": "Meteor Tide",
+    "id": "fieldLite",
+    "slug": "meteor-tide",
+    "duration": 6.3,
+    "release": 0.13,
+    "sha256": "7e581757cb959b7f76388a8b481bb026a07d97a6a3307691dbb1a2f6c2072350"
+  },
+  {
+    "name": "Energy Beam",
+    "id": "qiLite",
+    "slug": "energy-beam",
+    "duration": 6.4,
+    "release": 2.55,
+    "sha256": "44a0f762d3f4c73d344f25848665da594af02f05950f6edb97e7996e18f1782c"
+  }
+]

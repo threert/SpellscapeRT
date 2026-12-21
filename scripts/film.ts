@@ -13,7 +13,25 @@ const root = resolve(import.meta.dirname, '..')
 const folder = join(root, 'output', 'film')
 const rate = 30,
   hz = 48000
-const takes = [72, 141, 151, 150, 138, 111, 126, 117]
+// Single uninterrupted 32-bar performance, cut on multiples of half a bar.
+// Key, trim in seconds, frames at 30 fps. Use the playable reel's controls.
+const plan: [string, number, number][] = [
+  ['', 0, 75],
+  ['6', 0.56, 75],
+  ['1', 0.7, 75],
+  ['3', 1.06, 75],
+  ['2', 0.51, 100],
+  ['5', 0.65, 125],
+  ['B', 0.52, 125],
+  ['F', 0.075, 75],
+  ['R', 0.11, 125],
+  ['7', 0.075, 175],
+  ['8', 0.23, 125],
+  ['V', 0.58, 125],
+  ['4', 0.61, 200],
+  ['K', 0.055, 125],
+]
+const takes = plan.map((t) => t[2])
 const total = takes.reduce((a, b) => a + b)
 const board = process.argv.includes('--board')
 const encode = process.argv.includes('--encode')
@@ -31,97 +49,27 @@ declare global {
   }
 }
 
-async function simulate([take, f, n]: number[]) {
-  const { g, app } = window
+async function simulate({ key, trim, f, n }: { key: string; trim: number; f: number; n: number }) {
+  const { app, s } = window
   window.frameIndex = n
-  const start = (world: number, alt = false, zoom = 4.8, pitch = -0.15, yaw = 0) => {
-    g.load(world, false)
-    g.alternate = alt
-    g.zoom = zoom
-    g.pitch = pitch
-    g.yaw = yaw
-    g.updateAim()
-  }
-  const hold = (chord: string, at: number, length = 1) => {
-    const keys = chord.split('+')
-    if (f === at) for (const k of keys) g.down(k)
-    if (f === at + length) for (const k of keys.reverse()) g.up(k)
-  }
-  switch (take) {
-    case 1:
-      if (f === 0) {
-        app.action('skip')
-        start(0, false, 4.95, -0.14, 0.14)
+  if (!f) {
+    if (key) {
+      if (!app.demo) {
+        app.action('showcase')
+        app.action('F1')
       }
-      if (f < 47) g.look(1.2, 0)
-      hold('W', 3, 16)
-      hold('Y', 22)
-      hold('2', 32, 38)
-      if (f === 64) app.action('F1')
-      hold('D', 83, 16)
-      if (f >= 84) g.look(-0.82, 0.05)
-      hold('1', 88, 25)
-      break
-    case 2:
-      if (f === 0) start(1, false, 4.7, -0.12, -0.09)
-      if (f < 36) g.look(-1, 0)
-      hold('4', 8, 41)
-      hold('A', 86, 51)
-      if (f >= 86) g.look(1.65, -0.21)
-      break
-    case 3:
-      if (f === 0) start(2, true, 5.4, -0.125, -0.12)
-      hold('X', 6, 28)
-      hold('Tab+2', 39, 24)
-      if (f === 43) g.wheel(-300)
-      hold('R', 50)
-      hold('Q', 57, 30)
-      hold('A', 65, 61)
-      if (f >= 64) g.look(1.7, 0.95)
-      hold('Tab+B', 79)
-      hold('Tab+8', 109)
-      break
-    case 4:
-      if (f === 0) start(2, true, 5.7, -0.13)
-      hold('Tab+0', 6)
-      if (f >= 9 && f < 45) g.look(0, -2.6)
-      hold('Tab+RMB+Space', 47)
-      if (f >= 47 && f < 84) g.look(-1, 6.9)
-      hold('W', 48, 42)
-      hold('Tab+RMB+0', 89)
-      break
-    case 5:
-      if (f === 0) start(4, true, 4.4, -0.19, -0.2)
-      hold('K', 1)
-      if (f < 90) g.look(-1.67, 0)
-      hold('LMB', 10, 43)
-      hold('Space', 56, 1)
-      hold('C', 69, 1)
-      hold('RMB', 77, 1)
-      break
-    case 6:
-      if (f === 0) start(3, false, 5.7, -0.11, 0.12)
-      if (f < 40) g.look(1.18, 0)
-      hold('V', 15)
-      hold('Q', 42, 26)
-      hold('D', 54, 15)
-      if (f >= 53) g.look(-0.68, 0.67)
-      break
-    case 7:
-      if (f === 0) start(4, false, 5.1, -0.14, -0.3)
-      hold('Tab+LMB', 4)
-      hold('Tab+LMB', 7)
-      hold('W', 10, 105)
-      hold('Q', 27, 48)
-      hold('Shift', 38, 51)
-      if (f < 88) g.look(-1.83, 0.32)
-      break
+      app.action(key)
+      const demo = app.demo!
+      await s.vfx.preload(demo.id)
+      while (demo.game.time < trim - 1e-6) demo.tick(Math.min(1 / 60, trim - demo.game.time))
+    } else await s.vfx.preload('hole')
+    if (s.vfx.errors.size) throw Error(JSON.stringify([...s.vfx.errors]))
+    await new Promise(requestAnimationFrame)
   }
   app.render(1 / 30)
-  // A WebGPU submission and a browser presentation are separate operations.
+  if (app.audio.muted || s.vfx.errors.size) throw Error('Render or sound failure at frame ' + n)
   await new Promise<void>((done) => requestAnimationFrame(() => requestAnimationFrame(() => done())))
 }
-
 async function shoot() {
   const server = await preview({ preview: { host: '127.0.0.1', port: 0 }, logLevel: 'error' })
   const browser = await chromium.launch({
@@ -171,7 +119,7 @@ async function shoot() {
     let n = 0
     for (const [i, length] of takes.entries()) {
       for (let f = 0; f < length; f++, n++) {
-        await page.evaluate(simulate, [i, f, n])
+        await page.evaluate(simulate, { key: plan[i][0], trim: plan[i][1], f, n })
         if (board && ![0.07, 0.27, 0.5, 0.7, 0.9].some((t) => f === Math.floor(t * length))) continue
         const image = await page.screenshot({ type: 'jpeg', quality: 95, timeout: 30000 })
         if (board) {
@@ -210,7 +158,7 @@ async function shoot() {
         text += String.fromCharCode(...data.subarray(i, i + 16384))
       return { data: btoa(text), max }
     })
-    assert(encoded.max > 0.02, 'Missing soundtrack')
+    assert(encoded.max > 0.15 && encoded.max < 1, 'Missing or clipped soundtrack · ' + encoded.max)
     console.log('Audio peak ' + encoded.max.toFixed(3))
     await writeFile(board ? join(folder, 'board.f32') : sound, Buffer.from(encoded.data, 'base64'))
   } finally {
@@ -267,7 +215,7 @@ if (!board) {
       '-b:a',
       '192k',
       '-af',
-      `volume=1.72,alimiter=limit=0.91:level=false,afade=t=out:st=${duration - 1.7}:d=1.7`,
+      `volume=1.03,alimiter=limit=0.91:level=false,afade=t=out:st=${duration - 1.7}:d=1.7`,
       '-movflags',
       '+faststart',
       '-metadata',

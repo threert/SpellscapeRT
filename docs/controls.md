@@ -78,6 +78,21 @@ Discover all ten schools and complete their challenges. In the Vale, sculpt, bui
 
 </details>
 
+## Spell reel · 特效演示
+
+Select **Spell reel** on the title screen, use **Shift + J** or **F3**, or open the [live reel](https://threert.github.io/SpellscapeRT/?showcase=hole). A separate simulation demonstrates 13 casts, including a charged sword finisher. See [effect sources](effects.md).
+
+标题页点击「特效演示」，游戏内按 **Shift + J** 或 **F3**，也可打开[实时演示](https://threert.github.io/SpellscapeRT/?showcase=hole&lang=zh)。演示在独立场景里施放 13 招，包含剑士满能量终结技。
+
+| In the reel | Action | 操作 |
+|---|---|---|
+| ← / → | Previous / next | 上一招 / 下一招 |
+| 1–8, R, F, V, B, K | Select cast | 跳到指定招式 |
+| Space / P | Restart cast / pause | 重播 / 暂停 |
+| F1 | Toggle captions and controls | 显示或隐藏控制条 |
+| M / N | Music / effects | 音乐 / 音效 |
+| Enter / Esc | Return to live play | 返回游戏 |
+
 ## Replay and display · 回放与显示
 
 | Key | Action | 操作 |

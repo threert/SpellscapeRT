@@ -43,6 +43,7 @@ export function snapshot(g: Game) {
     land,
     objects: g.objects.map((b) => ({ ...b, at: b.at.clone(), v: b.v.clone() })),
     shots: g.shots.map((s) => ({ ...s, at: s.at.clone(), v: s.v.clone() })),
+    cues: [...g.cues],
     effects: g.effects.map((e) => ({ ...e })),
     flight: g.flight,
     trap: g.trap,

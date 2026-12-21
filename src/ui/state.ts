@@ -1,4 +1,7 @@
 import { langs, local, type Lang, type Words, words as w } from '../game/catalog.ts'
+import { Showcase, takes } from '../game/showcase.ts'
+import { effects } from '../game/cues.ts'
+import { controls as showcaseControls } from './showcase.ts'
 import { Game } from '../game/game.ts'
 import { clamp } from '../game/terrain.ts'
 import type { Progress } from '../game/atlas.ts'
@@ -71,6 +74,8 @@ export function app(s: Stage, params: URLSearchParams) {
     visited = !!settings.introduced,
     locked = false
   let scene: Game | undefined
+  let demo: Showcase | undefined
+  let captions = true
   let frames = 0,
     elapsed = 0,
     fps = 0
@@ -116,18 +121,40 @@ export function app(s: Stage, params: URLSearchParams) {
     document.documentElement.lang = l
     put(
       'modal',
-      prologue >= 0
-        ? opening(l, prologue, c.touch)
-        : panel === 'J'
-          ? book(l, g.atlas, c.pin)
-          : panel === 'G'
-            ? gradePanel(l, g.world, s.grades[g.world], tab)
-            : panel === 'H'
-              ? guide(l, c.touch)
-              : '',
+      demo
+        ? demoHUD(demo)
+        : prologue >= 0
+          ? opening(l, prologue, c.touch)
+          : panel === 'J'
+            ? book(l, g.atlas, c.pin)
+            : panel === 'G'
+              ? gradePanel(l, g.world, s.grades[g.world], tab)
+              : panel === 'H'
+                ? guide(l, c.touch)
+                : '',
     )
   }
+  function demoHUD(d: Showcase) {
+    if (!captions) return ''
+    const ready = !!s.vfx.loaded.get(d.id)
+    const skip = !s.vfx.available(d.id) || s.vfx.errors.has(d.id)
+    return showcaseControls(c.lang, d, ready || skip, skip, audio.audible)
+  }
+  function show(index: number) {
+    if (!demo) {
+      g.reel.stop()
+      overlay()
+      demo = new Showcase()
+      captions = true
+      prologue = -1
+    }
+    demo.select(index)
+    scene = demo.game
+    void s.vfx.preload(demo.id)
+    page()
+  }
   function tour(i: number) {
+    demo = undefined
     overlay()
     if (i >= 3) {
       visited = true
@@ -157,7 +184,15 @@ export function app(s: Stage, params: URLSearchParams) {
     }
     page()
   }
-  if (params.get('intro') === '1' || (!visited && params.get('play') !== '1')) tour(0)
+  const requested = params.get('showcase')
+  if (requested)
+    show(
+      Math.max(
+        0,
+        takes.findIndex((t) => effects[t.art] === requested),
+      ),
+    )
+  else if (params.get('intro') === '1' || (!visited && params.get('play') !== '1')) tour(0)
   else page()
   function languageSet(lang: Lang) {
     c.lang = lang
@@ -188,6 +223,28 @@ export function app(s: Stage, params: URLSearchParams) {
     }
     if (k === 'F9') {
       languageSet(langs[(langs.indexOf(c.lang) + 1) % langs.length])
+      return
+    }
+    if (k === 'showcase' || k === 'F3' || (k === 'J' && shift)) {
+      if (demo) tour(3)
+      else show(0)
+      return
+    }
+    if (demo) {
+      if (k === 'skip' || k === 'Escape' || k === 'Enter') tour(3)
+      else if (k === 'back' || k === 'ArrowLeft') show(demo.index - 1)
+      else if (k === 'next' || k === 'ArrowRight') show(demo.index + 1)
+      else if (k === 'recast' || k === 'Space') show(demo.index)
+      else if (k === 'pause' || k === 'P') demo.paused = !demo.paused
+      else if (k === 'F1') captions = !captions
+      else if (k === 'M' || k === 'N' || k === 'demoSound' || k === 'demoMute') {
+        if (k === 'N') audio.effects = !audio.effects
+        else audio.music = k === 'M' ? !audio.music : k === 'demoSound'
+        prefs()
+      } else {
+        const hit = takes.findIndex((t) => t.key === k)
+        if (hit >= 0) show(hit)
+      }
       return
     }
     if (prologue >= 0) {
@@ -326,14 +383,14 @@ export function app(s: Stage, params: URLSearchParams) {
     if (layer === 2 && !right) g.keys.delete('RMB')
   }
   function active() {
-    return prologue < 0 && !g.reel.playing && panel !== 'J' && panel !== 'G'
+    return !demo && prologue < 0 && !g.reel.playing && panel !== 'J' && panel !== 'G'
   }
   let lastDeck = '',
     lastNav = '',
     oldActive = ''
   function hud() {
     const tape = g.reel.playing
-    const enabled = prologue < 0 && !tape && !hidden && panel !== 'J'
+    const enabled = !demo && prologue < 0 && !tape && !hidden && panel !== 'J'
     const hud = byId('hud'),
       strip = byId('replay')
     if (hud.hidden === enabled) hud.hidden = !enabled
@@ -395,12 +452,22 @@ export function app(s: Stage, params: URLSearchParams) {
     )
   }
   function render(dt: number) {
+    if (demo && !demo.paused && demo.game.time >= demo.take.seconds) show(demo.index + 1)
     const model = scene || g
-    if (scene) {
+    if (demo) {
+      const id = demo.id
+      if (s.vfx.loaded.has(id) || s.vfx.errors.has(id) || !s.vfx.available(id)) demo.tick(dt)
+      else void s.vfx.preload(id)
+      if (model.time > 0.45 * demo.take.seconds) {
+        const next = takes[(demo.index + 1) % takes.length]
+        void s.vfx.preload(effects[next.art])
+      }
+      put('modal', demoHUD(demo))
+    } else if (scene) {
       scene.clock += dt
       scene.time += dt
     } else if (panel !== 'J' && panel !== 'G') g.tick(dt)
-    audio.update(model)
+    audio.update(model, !!scene)
     if (progress !== g.atlas.changed) {
       progress = g.atlas.changed
       save('atlas', g.atlas.save)
@@ -432,6 +499,9 @@ export function app(s: Stage, params: URLSearchParams) {
     audio,
     lock(value: boolean) {
       locked = value
+    },
+    get demo() {
+      return demo
     },
     get prologue() {
       return prologue

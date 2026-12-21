@@ -54,6 +54,7 @@ export type Body = {
 export type Gate = { at: Vector3; dir: Vector3; age: number; world?: number }
 export type Shot = {
   id: number
+  origin?: Art
   art: Art
   at: Vector3
   v: Vector3
@@ -70,6 +71,7 @@ export type Shot = {
 }
 export type Effect = {
   id: number
+  origin?: Art
   art:
     | Art
     | 'warp'

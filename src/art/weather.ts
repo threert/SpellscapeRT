@@ -299,7 +299,8 @@ export function sky(scene: T.Scene, index: number) {
     sunRadius * 1.04,
     direction.sub(settings).length(),
   ).oneMinus()
-  scene.backgroundNode = vec4(cloudMap.mul(cloudMap).mul(7).add(disc.mul(sunDisk)), 1)
+  const daylight = uniform(1)
+  scene.backgroundNode = vec4(cloudMap.mul(cloudMap).mul(7).add(disc.mul(sunDisk)).mul(daylight), 1)
   const air = new T.FogExp2(climate.fog, climate.density)
   scene.fog = air
   scene.userData.threeRTFogScattering = { albedo: 0.54, anisotropy: 0.32 }
@@ -322,6 +323,7 @@ export function sky(scene: T.Scene, index: number) {
   return {
     air,
     sunLight,
+    daylight,
     hemi,
     climate,
     update(p: T.Vector3) {
