@@ -2,8 +2,8 @@
   "format": 1,
   "name": "SpellscapeRT",
   "id": "app.threert.spellscape",
-  "version": "1.0.0",
-  "build": 2,
+  "version": "1.1.0",
+  "build": 3,
   "input": {
     "keyboard": {
       "needs": [
@@ -36,23 +36,95 @@
   "html": "index.html",
   "modules": {
     "game.js": {
-      "sha256": "01140bb6620cd3f0ed4ec58b362c19626b10f731a01cd6c0fe1a842d7331aa1f",
-      "length": 183079,
+      "sha256": "b099c52bfaeb024e418e73d77a46f4f64603244ba6be856b95a8d33b85912400",
+      "length": 1369707,
       "edits": []
     }
   },
   "files": {
     "assets/credits.txt": {
-      "bytes": 1328,
-      "sha256": "1d7c870812cbf0689446816727b1405d6216c558418831af8279b2b85915abf5"
+      "bytes": 4949,
+      "sha256": "f335e03be6079c518f6a271d3fed93e842d2f368aebc1ce2de2ba4dbc1969fe5"
+    },
+    "assets/vfx/blade.bin": {
+      "bytes": 4410205,
+      "sha256": "b9e8d04e122074f3e307014fd58f49b94bcbdc02553f72e3cdd4ec5846ef983e"
+    },
+    "assets/vfx/bladeLite.bin": {
+      "bytes": 92543,
+      "sha256": "97b594fc76b9beb08e3a46a8f28b90a570b105f5ec1720627be60ea451676acb"
+    },
+    "assets/vfx/blast.bin": {
+      "bytes": 3462665,
+      "sha256": "dd2ff1eda0ae78e346fa0ce3e5b42eabac4924b9e15293f56afee15766d844c2"
+    },
+    "assets/vfx/bloom.bin": {
+      "bytes": 2635191,
+      "sha256": "9d11febabb6d16971f889fdb6f8070f081b83c8773ccbcf8eee0e1f08dfa9bad"
+    },
+    "assets/vfx/court.bin": {
+      "bytes": 5573181,
+      "sha256": "57377e7bfcd2e0a88ab6f88b357b35ac2a7d42cff721347f4c40d710821c702c"
+    },
+    "assets/vfx/ex.bin": {
+      "bytes": 2532132,
+      "sha256": "ab531022de652979091127c91c9924547f70150a393bcefa443eccfcfef2087b"
+    },
+    "assets/vfx/eye.bin": {
+      "bytes": 3160682,
+      "sha256": "2799dc7f5e2a334cc637757136509b06fe05156f2e32d09e8a0a1ecb3b841886"
+    },
+    "assets/vfx/field.bin": {
+      "bytes": 14925737,
+      "sha256": "819f90130db83a9fa83ee1d0f2446aa1a16eeb75df47ed22c9986e1ca45749e8"
+    },
+    "assets/vfx/fieldLite.bin": {
+      "bytes": 55244,
+      "sha256": "977143d33b8d2480ea662ae20be8dfc513d2811f9d2b9fe246f9c1939037e6cf"
+    },
+    "assets/vfx/hole.bin": {
+      "bytes": 5091396,
+      "sha256": "f72d88440251cc8191678f87653073c7ffcb92c2f425e9983c64dbf552775a7a"
+    },
+    "assets/vfx/holeLite.bin": {
+      "bytes": 77776,
+      "sha256": "00dcf966802ae80c4b0ccfd59a5ff2c08dc67848ba7b4eb69d4f02ebdce25ea3"
+    },
+    "assets/vfx/qi.bin": {
+      "bytes": 5913482,
+      "sha256": "4ec65edd5d6d9ea34057f694e6b53420cec3fef6003f0e2342699560ad00b1b8"
+    },
+    "assets/vfx/qiLite.bin": {
+      "bytes": 71434,
+      "sha256": "f60511bef7dbf42872d0a41ff058b9171110acf5be66815494a098854d1b79be"
+    },
+    "assets/vfx/rift.bin": {
+      "bytes": 1769232,
+      "sha256": "c55474ec83257a58828386ddc809d29085fed82435c82c3dca2d701a2ea86505"
+    },
+    "assets/vfx/scan.bin": {
+      "bytes": 1701474,
+      "sha256": "ae31e2e10bf1341166b3824194bf4cda87e0d1fba078232ea58ef19ce354af1f"
+    },
+    "assets/vfx/sword.bin": {
+      "bytes": 1911130,
+      "sha256": "37f07e53da29b2e43c68a6bfd4235747f872a40cd47ddea876f748cf99396533"
+    },
+    "assets/vfx/thunder.bin": {
+      "bytes": 11721309,
+      "sha256": "3c4180455df424906af064ac098c87b3ca8a11e2180d247023d4fabbddfe4114"
+    },
+    "assets/vfx/thunderLite.bin": {
+      "bytes": 51965,
+      "sha256": "f21623bb3fa9d763bcc4a86013b55575a96d3236373b29043c6367bea7546ddd"
     },
     "game.js": {
-      "bytes": 183079,
-      "sha256": "01140bb6620cd3f0ed4ec58b362c19626b10f731a01cd6c0fe1a842d7331aa1f"
+      "bytes": 1369707,
+      "sha256": "b099c52bfaeb024e418e73d77a46f4f64603244ba6be856b95a8d33b85912400"
     },
     "index.html": {
-      "bytes": 36067,
-      "sha256": "f18a42f5bab6a3ac8f6a28af2866c044ed5dafb8808cf1f8d19ac86b49f41732"
+      "bytes": 38453,
+      "sha256": "0eaefec2f5b5c6a61d376090af4e1949305216d0daade655aa2d6a43bbb629cf"
     }
   }
 }

@@ -1,7 +1,36 @@
-SpellscapeRT
-All game geometry, lighting, spells and sound are generated at runtime.
-The game source is distributed under the MIT license.
+SpellscapeRT · 术境
 https://github.com/threert/SpellscapeRT
+
+Original game, world geometry, characters and music by the SpellscapeRT
+contributors, distributed under the MIT license. The action theme is
+"Fallen Orbit". The game synthesizes its voices and sound effects locally.
+
+Visual effects by ThreeRT
+https://vfx.threert.dev/
+
+Adapted from the following public ThreeRT VFX source packs. The game uses
+their effects, textures, volumes and spatial tracks with its own character,
+combat simulation, camera, lighting and audio. The packs retain their
+original credits. Their downloads request acknowledgment of ThreeRT.
+
+Thunder Strike · https://vfx.threert.dev/thunder-strike
+Blossom Bow · https://vfx.threert.dev/blossom-bow
+Moonlit Blade · https://vfx.threert.dev/moonlit-blade
+Solar Cannon · https://vfx.threert.dev/solar-cannon
+Crimson Tempest · https://vfx.threert.dev/crimson-tempest
+Singularity · https://vfx.threert.dev/singularity
+Signal Barrage · https://vfx.threert.dev/signal-barrage
+Blade Formation · https://vfx.threert.dev/blade-formation
+World Splitter · https://vfx.threert.dev/world-splitter
+Celestial Downpour · https://vfx.threert.dev/celestial-downpour
+Detonation · https://vfx.threert.dev/detonation
+Cyclone Shuriken · https://vfx.threert.dev/cyclone-shuriken
+Sky Rift · https://vfx.threert.dev/sky-rift
+Call Lightning · https://vfx.threert.dev/call-lightning
+Black Hole · https://vfx.threert.dev/black-hole
+Spiral Shuriken · https://vfx.threert.dev/spiral-shuriken
+Meteor Tide · https://vfx.threert.dev/meteor-tide
+Energy Beam · https://vfx.threert.dev/energy-beam
 
 Includes three.js and its BloomNode, under the following license.
 
@@ -26,3 +55,51 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
+
+Includes @threert/vfx.
+
+MIT License
+
+Copyright (c) 2026 ThreeRT contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+Includes fflate.
+
+MIT License
+
+Copyright (c) 2026 Arjun Barrett
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
