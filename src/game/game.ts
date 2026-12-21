@@ -66,6 +66,7 @@ export class Game {
   streakTimer=0
   hits=0
   elites=0
+  autoFire=false
   shotTimer=0
   blinkTimer=0
   barrier=0
@@ -187,6 +188,7 @@ export class Game {
   down(key:string){
     if(this.keys.has(key))return
     this.keys.add(key)
+    if(key==='LMB')this.autoFire=false
     if(key==='T'){this.load(this.world+1);return}
     if(key==='L'){this.load(this.world);this.message(w('场景已复原','World restored','世界を復元'));return}
     if(key==='U'){
@@ -209,6 +211,7 @@ export class Game {
     }
     if(key==='K'&&!this.keys.has('Tab')){this.toggleSword();return}
     if(this.sword){
+      if(key==='LMB')this.autoFire=true
       if(key==='LMB'||key==='RMB'||key==='Shift'||key==='C'||key==='Space'){
         cast(this,key==='RMB'?this.energy>=1?'eclipse':'moon':key==='LMB'?'slash':key==='Space'?'moon':'lunge')
       }
@@ -216,6 +219,7 @@ export class Game {
     }
     const skill=this.bindings()[key]
     if(!skill||!Object.hasOwn(art,skill))return
+    if(skill==='bolt')this.autoFire=true
     if(skill==='blink'){cast(this,skill);return}
     if(skill==='blast'||skill==='thunder'){this.marker=skill;this.play('circle',.5);return}
     if(chargeable.has(skill))beginHold(this,skill,key)
@@ -223,6 +227,7 @@ export class Game {
   }
   up(key:string){
     this.keys.delete(key)
+    if(key==='LMB')this.autoFire=false
     if(key==='RMB'&&this.cast?.art==='sculpt')this.cast.dig=false
     if(this.cast?.key===key){const c=this.cast;this.cast=undefined;releaseHold(this,c)}
   }
@@ -250,7 +255,7 @@ export class Game {
     this.cast=this.marker=undefined
   }
   resetInput(){
-    this.keys.clear();this.moveX=this.moveY=0;this.cancel()
+    this.keys.clear();this.autoFire=false;this.moveX=this.moveY=0;this.cancel()
   }
   tick(seconds:number){
     let left=clamp(seconds,0,.25)
@@ -276,7 +281,7 @@ export class Game {
     movePlayer(this,dt)
     this.updateAim()
     if(this.cast){this.cast.life+=dt;updateHold(this,this.cast,dt)}
-    else if(this.keys.has('LMB')&&!this.keys.has('Tab')&&!this.marker&&this.shotTimer<=0)cast(this,this.sword?'slash':'bolt')
+    else if(this.autoFire&&this.keys.has('LMB')&&!this.keys.has('Tab')&&!this.marker&&this.shotTimer<=0)cast(this,this.sword?'slash':'bolt')
     this.land.tick(worldDt)
     moveActors(this,worldDt,dt)
     moveShots(this,worldDt)

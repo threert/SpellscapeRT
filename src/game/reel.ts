@@ -9,7 +9,7 @@ export function snapshot(g:Game) {
   const land=new Terrain(g.world)
   land.revision=g.land.revision
   land.surfaceRevision=g.land.surfaceRevision
-  land.edits=[...g.land.edits]
+  land.edits=g.land.edits.map(edit=>({...edit}))
   land.patches=g.land.patches.map(p=>({...p}))
   return {
     world:g.world,revision:g.revision,clock:g.clock,time:g.time,at:g.at.clone(),velocity:g.velocity.clone(),
@@ -34,11 +34,13 @@ export class Reel {
   position=0
   speed=1
   camera=0
+  dimmed=false
+  trails=false
   paused=false
   get playing(){return this.tape.length>0}
   get duration(){return this.playing?this.tape[this.tape.length-1].time-this.tape[0].time:0}
   clear(){this.stop();this.frames=[];this.elapsed=0}
-  stop(){this.tape=[];this.position=0;this.speed=1;this.paused=false;this.camera=0}
+  stop(){this.tape=[];this.position=0;this.speed=1;this.paused=this.dimmed=this.trails=false;this.camera=0}
   start(){
     if(this.frames.length<8)return false
     this.tape=[...this.frames];this.position=0
@@ -67,6 +69,18 @@ export class Reel {
       view.at.lerp(b.at,t);view.eye.lerp(b.eye,t)
       view.time+=(b.time-a.time)*t;view.clock+=(b.clock-a.clock)*t
       view.yaw+=(b.yaw-a.yaw)*t;view.pitch+=(b.pitch-a.pitch)*t
+    }
+    if(this.trails){
+      view.effects=[...view.effects]
+      for(let j=Math.max(i-12,0);j<i;j++){
+        const previous=this.tape[j],next=this.tape[j+1]
+        const age=(i-j)/18
+        view.effects.push({id:-j-1,art:'trail',at:previous.hand,radius:.5,color:0xffcb78,age,life:.86,delay:0,to:next.hand})
+        for(const shot of previous.shots.slice(0,20)){
+          const to=next.shots.find(s=>s.id===shot.id)
+          if(to)view.effects.push({id:shot.id,art:'trail',at:shot.at,radius:.38,color:shot.color,age,life:.81,delay:0,to:to.at})
+        }
+      }
     }
     if(this.camera){
       const angle=[0,.91,Math.PI,1.8+this.position*.72][this.camera]

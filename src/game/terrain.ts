@@ -31,7 +31,10 @@ export function base(world:number,x:number,z:number){
     const hill=ease(9,39,d)
     return -.65+ease(1.5,4.6,d)*(.97+h*.45)+hill*(3+2*Math.sin(z*.19+x*.03)+h*1.7)
   }
-  if(world===3)return .04+.13*ease(6.4,6.6,Math.abs(x))+.027*h
+  if(world===3){
+    const rut=Math.sin(x*2.3-z*.41)*.009+Math.sin(x*3.56+z*1.52)*.006+Math.cos(z*1.79)*.005
+    return .041+.13*ease(6.4,6.75,Math.abs(x))+.034*h+rut
+  }
   if(world===4)return -.42+.75*ease(.25,.85,Math.sin(x*.25+Math.sin(z*.19))*.74+Math.cos(z*.31)*.32)+h*.32
   if(world===1)return -.16+ease(6,14,Math.abs(x))*(.36+h*.48)
   return -.03+.23*h+Math.sin(x*1.7-z*.9)*.012+ease(6,21,Math.abs(x))*(.9+.8*Math.sin(z*.21)+h)
@@ -61,7 +64,7 @@ export class Terrain {
     return clamp(h,-12,19)
   }
   lake(x:number,z:number){
-    let level=this.world===3?-1:0
+    let level=this.world===3?.031:0
     for (const e of this.edits)if(e.kind==='river'&&editWeight(e,x,z)>.25)level=Math.max(level,e.water)
     for(const p of this.patches)if(p.kind==='puddle'&&(x-p.at.x)**2+(z-p.at.z)**2<p.radius*p.radius)level=Math.max(level,p.at.y+.08)
     return level

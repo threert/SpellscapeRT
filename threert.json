@@ -10,7 +10,7 @@
   "assets": "src/assets",
   "renderer": "hybrid",
   "hybrid": {
-    "quality": "performance",
+    "quality": "medium",
     "effects": "world",
     "raySampling": "sobol",
     "reflectionSamples": 2,

@@ -2,7 +2,7 @@ import type {Vector3} from 'three/webgpu'
 import {palette,words as w,type Art} from './catalog.ts'
 import {center,height,portable,radius,visible,type Body,type Effect,type Gate,type Shot} from './entities.ts'
 import type {Game} from './game.ts'
-import {TAU,clamp,distance,vec} from './terrain.ts'
+import {TAU,clamp,distance,ease,vec} from './terrain.ts'
 import {freeze,ignite} from './spells.ts'
 
 export function swarm(g:Game,enabled:boolean){
@@ -254,7 +254,7 @@ function impact(g:Game,s:Shot){
     for(const body of g.objects)if(distance(at,body.at)<r)body.fire=0
   }else if(s.art==='ice')freeze(g,floor,r)
   else if(s.art==='hole'){
-    g.fx('hole',at,7.4,palette.lilac,5)
+    const core=at.clone();core.y=Math.max(core.y,floor.y+4.3);g.fx('hole',core,7.4,palette.lilac,5)
     g.play('hole',1.5);return
   }else g.fx('impact',at,r,s.color,.54)
   radial(g,at,r,s.damage,s.art)
@@ -315,7 +315,7 @@ function singularity(g:Game,e:Effect,dt:number){
     if(!visible(b)||b.state==='held'||b.state==='orbit'||b.kind==='isle')continue
     const d=center(b).distanceTo(e.at)
     if(d>e.radius*1.85)continue
-    if(end){hurt(g,b,9,'hole',e.at);continue}
+    if(end||d<2.96*ease(0,.2,e.age/e.life)){hurt(g,b,9,'hole',e.at);continue}
     const diff=e.at.clone().sub(center(b)),turn=vec(-diff.z,0,diff.x)
     b.at.addScaledVector(diff,dt*1.9).addScaledVector(turn,dt*1.2);b.yaw+=dt*4
     b.cold=.08

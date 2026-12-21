@@ -6,7 +6,9 @@
   "type": "module",
   "license": "MIT",
   "repository": "github:threert/SpellscapeRT",
-  "engines": { "node": ">=22.18" },
+  "engines": {
+    "node": ">=22.18"
+  },
   "scripts": {
     "dev": "vite --host 127.0.0.1",
     "build": "npm run typecheck && vite build",
@@ -14,17 +16,23 @@
     "typecheck": "tsc --noEmit",
     "test": "npm run typecheck && node --test tests/*.test.ts",
     "test:web": "node tests/web.ts",
-    "package": "node scripts/native.ts package",
+    "package": "node scripts/package.ts",
     "desktop": "node scripts/native.ts desktop",
     "native": "node scripts/native.ts play",
     "capture": "node scripts/native.ts capture",
-    "format": "prettier --write src scripts web tests vite.config.ts"
+    "format": "prettier --write src scripts tests vite.config.ts",
+    "package:sdk": "node scripts/native.ts package && node scripts/package.ts --verify",
+    "site": "npm run build && node scripts/package.ts --site",
+    "test:native": "node scripts/native.ts tour"
   },
-  "dependencies": { "three": "0.187.0" },
+  "dependencies": {
+    "three": "0.187.0"
+  },
   "devDependencies": {
     "@types/node": "24.19.2",
     "@types/three": "0.187.0",
     "@webgpu/types": "0.1.74",
+    "esbuild": "0.28.2",
     "playwright": "1.66.0",
     "prettier": "3.8.3",
     "sharp": "0.35.5",
