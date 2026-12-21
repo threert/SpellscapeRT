@@ -22,6 +22,7 @@
     "renderScale": 0.67
   },
   "resolution": 900,
+  "poster": "docs/cover.webp",
   "web": "https://threert.github.io/SpellscapeRT/",
   "package": "https://threert.github.io/SpellscapeRT/threert/v1/",
   "input": {
