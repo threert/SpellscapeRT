@@ -284,8 +284,15 @@ export function sky(scene: T.Scene, index: number) {
       }
     }
   lighting.set(index, { sky, probe })
-  const backdrop = map(sky, w, h, false),
-    env = map(probe, 256, 128, false)
+  const backdrop = map(sky, w, h, false)
+  // Reuse the renderer’s filtered environment target across the five worlds.
+  // Replacing the texture also creates a new PMREM generator and scratch cube.
+  const env = scene.environment instanceof T.DataTexture ? scene.environment : map(probe, 256, 128, false)
+  if (env.image.data !== probe) {
+    env.image.data = probe
+    env.needsUpdate = true
+    env.needsPMREMUpdate = true
+  }
   env.mapping = T.EquirectangularReflectionMapping
   env.name = 'Horizon · ' + index
   backdrop.name = 'Cloud layer · ' + index
@@ -333,7 +340,6 @@ export function sky(scene: T.Scene, index: number) {
     dispose() {
       scene.remove(hemi, sunLight, sunLight.target, bounce)
       sunLight.dispose()
-      env.dispose()
       backdrop.dispose()
     },
   }

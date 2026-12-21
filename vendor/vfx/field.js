@@ -176,6 +176,7 @@ var Cast = class {
     this.layers.length = 0;
     for (const item of this.held) item.dispose();
     this.held.clear();
+    if (this.depth.value !== this.depth.defaultFramebuffer) this.depth.value.dispose();
     this.root.clear();
   }
 };

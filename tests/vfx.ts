@@ -123,6 +123,38 @@ try {
       assert(draws > 100, id + ' too dark')
       console.log(backend, id, beats[id].length, 'frames')
     }
+    // Four casts force evictions on Low (three slots). Compare the exact
+    // same scene after each rotation. Stop before the demo preloads another
+    // cast so it can't change the cache while we measure it.
+    const rotations = await page.evaluate(async () => {
+      const { s, app } = window
+      await Promise.all(s.vfx.requests.values())
+      s.settings(0, s.scale)
+      const samples = []
+      const checks = [
+        ['4', 2.6],
+        ['B', 2.32],
+        ['1', 1.6],
+        ['3', 1.94],
+      ] as const
+      for (let i = 0; i < 3; i++) {
+        for (const [key, time] of checks) {
+          app.action(key)
+          const d = app.demo!
+          await s.vfx.preload(d.id)
+          while (d.game.time < time - 1e-6) d.tick(Math.min(time - d.game.time, 1 / 60))
+          app.render(0)
+          await new Promise(requestAnimationFrame)
+          if (!s.vfx.playing.has(d.id) || s.vfx.errors.size || s.vfx.loaded.size > 3)
+            throw Error('Bad cache rotation for ' + d.id)
+        }
+        const { textures, texturesSize, geometries, uniformBuffers } = s.renderer.info.memory
+        samples.push({ textures, texturesSize, geometries, uniformBuffers })
+      }
+      return samples
+    })
+    assert.deepEqual(rotations[2], rotations[1], 'GPU resource counts changed after repeated casts')
+    console.log(backend, 'stable after eviction', rotations[2])
     await page.close()
     assert.deepEqual(failures, [])
     console.log(count + ' frames verified in ' + label)

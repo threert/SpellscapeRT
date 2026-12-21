@@ -107,7 +107,7 @@ npm run test:vfx:native
 npm run test:vfx:native -- hole court sword
 ```
 
-The browser test checks 41 WebGPU and 16 WebGL 2 frames. It reads the scene HDR attachment before tone mapping, reports invalid color values and captures `output/checks`. The native pass renders each cast in a fresh process, saves PNGs and logs under `output/vfx`, and checks load and render status. The tests also cover the reel clock, cache limits, score timing and snapshots before and after a projectile hits.
+The browser test checks 41 WebGPU and 16 WebGL 2 frames. It reads the scene HDR attachment before tone mapping, reports invalid color values and captures `output/checks`. On both backends it then rotates four casts through three cache slots and checks that the number of textures, geometries and uniform buffers and the texture allocation size settle. The native pass renders each cast in a fresh process, saves PNGs and logs under `output/vfx`, and checks load and render status. The tests also cover the reel clock, cache limits, score timing and snapshots before and after a projectile hits.
 
 ## Record the gameplay preview
 

@@ -202,7 +202,9 @@ export function disposeTree(root: T.Object3D) {
         seen.add(item.geometry)
         item.geometry.dispose()
       }
-      if (item instanceof T.InstancedMesh) item.dispose()
+      // The renderer also keeps per-object bindings when materials are
+      // shared with other worlds. Disposing geometry alone leaves them live.
+      item.dispose?.()
     }
   })
   root.removeFromParent()

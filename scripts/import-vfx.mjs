@@ -150,6 +150,17 @@ function adapt(id, file, text) {
       'pow(0.5 + 0.5 * cos(armPhase * 6.2831853), _ArmSharp)',
       'pow(max(.000001,0.5 + 0.5 * cos(armPhase * 6.2831853)), _ArmSharp)',
     )
+  if (file === 'shared/cosmic/common.ts') {
+    // Both cosmic casts read depth from our single HDR pass. Three creates a
+    // private copy for that target. A cast evicted before its first draw still
+    // points at the shared default, which belongs to the renderer.
+    const clear = '    this.held.clear()'
+    assert(text.includes(clear) && text.includes('depth = viewportDepthTexture()'))
+    text = text.replace(
+      clear,
+      clear + '\n    if (this.depth.value !== this.depth.defaultFramebuffer) this.depth.value.dispose()',
+    )
+  }
   if (file === 'optics.ts' && id === 'qi') {
     // Change only incident light, never the scene sampled by the lens.
     text = text
