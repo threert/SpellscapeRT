@@ -1,0 +1,34 @@
+{
+  "name": "spellscape-rt",
+  "version": "1.0.0",
+  "description": "A flight and spellcraft sandbox in five worlds, built with Three.js and ThreeRT.",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "repository": "github:threert/SpellscapeRT",
+  "engines": { "node": ">=22.18" },
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "npm run typecheck && vite build",
+    "preview": "vite preview --host 127.0.0.1",
+    "typecheck": "tsc --noEmit",
+    "test": "npm run typecheck && node --test tests/*.test.ts",
+    "test:web": "node tests/web.ts",
+    "package": "node scripts/native.ts package",
+    "desktop": "node scripts/native.ts desktop",
+    "native": "node scripts/native.ts play",
+    "capture": "node scripts/native.ts capture",
+    "format": "prettier --write src scripts web tests vite.config.ts"
+  },
+  "dependencies": { "three": "0.187.0" },
+  "devDependencies": {
+    "@types/node": "24.19.2",
+    "@types/three": "0.187.0",
+    "@webgpu/types": "0.1.74",
+    "playwright": "1.66.0",
+    "prettier": "3.8.3",
+    "sharp": "0.35.5",
+    "typescript": "5.9.3",
+    "vite": "8.4.3"
+  }
+}
