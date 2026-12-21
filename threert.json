@@ -1,0 +1,32 @@
+{
+  "name": "SpellscapeRT",
+  "id": "app.threert.spellscape",
+  "version": "1.0.0",
+  "build": 1,
+  "description": "Fly between five worlds. Carve a river, build a temple, awaken a stone giant and stop time in a spellcraft sandbox.",
+  "root": "src",
+  "entry": "src/main.ts",
+  "html": "src/index.html",
+  "assets": "src/assets",
+  "renderer": "hybrid",
+  "hybrid": {
+    "quality": "medium",
+    "effects": "world",
+    "raySampling": "sobol",
+    "reflectionSamples": 2,
+    "reflectionBounces": 1,
+    "diffuseBounces": 1,
+    "maxShadowLights": 3,
+    "coverageRepair": true,
+    "denoiser": "temporal",
+    "renderScale": 0.67
+  },
+  "resolution": 900,
+  "poster": "docs/cover.webp",
+  "web": "https://threert.github.io/SpellscapeRT/",
+  "package": "https://threert.github.io/SpellscapeRT/threert/v1/",
+  "input": {
+    "keyboard": { "needs": ["input.text", "input.pointer"] },
+    "touch": { "needs": ["input.touch"], "controls": "page" }
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "format": 1,
+  "name": "SpellscapeRT",
+  "id": "app.threert.spellscape",
+  "version": "1.0.0",
+  "build": 1,
+  "input": {
+    "keyboard": {
+      "needs": [
+        "input.text",
+        "input.pointer"
+      ]
+    },
+    "touch": {
+      "needs": [
+        "input.touch"
+      ],
+      "controls": "page"
+    }
+  },
+  "renderer": "hybrid",
+  "resolution": 900,
+  "hybrid": {
+    "quality": "medium",
+    "effects": "world",
+    "raySampling": "sobol",
+    "reflectionSamples": 2,
+    "reflectionBounces": 1,
+    "diffuseBounces": 1,
+    "maxShadowLights": 3,
+    "coverageRepair": true,
+    "denoiser": "temporal",
+    "renderScale": 0.67
+  },
+  "entry": "game.js",
+  "html": "index.html",
+  "modules": {
+    "game.js": {
+      "sha256": "d23e4160f82d96ed71d1ff87b3e05517a10510a14d7581a7858fa0919616f6f4",
+      "length": 181264,
+      "edits": []
+    }
+  },
+  "files": {
+    "assets/credits.txt": {
+      "bytes": 1328,
+      "sha256": "1d7c870812cbf0689446816727b1405d6216c558418831af8279b2b85915abf5"
+    },
+    "game.js": {
+      "bytes": 181264,
+      "sha256": "d23e4160f82d96ed71d1ff87b3e05517a10510a14d7581a7858fa0919616f6f4"
+    },
+    "index.html": {
+      "bytes": 36067,
+      "sha256": "f18a42f5bab6a3ac8f6a28af2866c044ed5dafb8808cf1f8d19ac86b49f41732"
+    }
+  }
+}
